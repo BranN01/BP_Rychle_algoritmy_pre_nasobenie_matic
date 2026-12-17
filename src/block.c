@@ -161,9 +161,7 @@ int main() {
         block(A, B, C, N, N);
 
         clock_gettime(CLOCK_MONOTONIC, &end);
-        unsigned long ns = (end.tv_sec - start.tv_sec) * 1000000000.0 + (end.tv_nsec - start.tv_nsec);
-        unsigned long us = (ns + 500) / 1000;   // microseconds
-        total_time[idx] = (double)us;
+        total_time[idx] = (end.tv_sec - start.tv_sec) * 1000000.0 + (end.tv_nsec - start.tv_nsec) / 1000.0;
 
         if((idx + 1) % step == 0) {
             fprintf(stderr, "▰");
